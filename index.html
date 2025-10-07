@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive Computer Architecture Explorer</title>
+  <style>
+    :root {
+      --accent: #1363DF;
+      --muted: #666;
+      --card: #fff;
+      --bg: #f4f7fb;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      margin: 0;
+      background: var(--bg);
+      color: #111;
+    }
+
+    header {
+      background: linear-gradient(90deg, #fff, #eef6ff);
+      padding: 18px 24px;
+      border-bottom: 1px solid #e1e8f8;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 18px;
+      padding: 18px;
+    }
+
+    nav {
+      background: var(--card);
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(16,36,64,0.06);
+    }
+
+    nav h2 {
+      font-size: 16px;
+      margin: 6px 0;
+    }
+
+    nav button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e6eefc;
+      background: #fff;
+      margin: 6px 0;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    main {
+      min-height: 80vh;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(16,36,64,0.04);
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type=text], input[type=number], select, textarea {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #e3ebff;
+    }
+
+    pre {
+      background: #0b1220;
+      color: #dff0ff;
+      padding: 10px;
+      border-radius: 8px;
+      overflow: auto;
+    }
+
+    .bits {
+      font-family: monospace;
+      background: #f0f6ff;
+      padding: 6px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* responsive */
+    @media (max-width: 880px) {
+      .container {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+
+      nav {
+        order: 2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://i.ibb.co/3c2M0Vt/cpu-icon.png" alt="CPU Icon" style="width:44px;height:44px;border-radius:8px;margin-right:8px">
+    <div>
+      <h1>Interactive Computer Architecture Explorer</h1>
+      <div class="small">Project: Functional Units • Von Neumann Visualizer • Floating-point & Bitwise Lab</div>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav>
+      <h2>Sections</h2>
+      <button onclick="show('functional')">1. Functional Units Explorer</button>
+      <button onclick="show('von')">2. Von Neumann Visualizer</button>
+      <button onclick="show('fp')">3. Floating-point & Bitwise Lab</button>
+      <button onclick="show('reflection')">4. AI Use & Reflection</button>
+      <hr/>
+      <div class="small">Uniqueness choices:</div>
+      <ul class="small">
+        <li><b>Instruction used:</b> LOAD (indirect)</li>
+        <li><b>Float format:</b> Custom 12-bit (1 | 4 | 7)</li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- Functional Units -->
+      <section id="functional" class="card">
+        <h2>Functional Units Explorer</h2>
+        <p class="small">Interactive overview of the major units: Input, Output, ALU, Control Unit, Memory Unit.</p>
+
+        <div id="fu-list" class="grid2">
+
+          <!-- Input Unit -->
+          <div class="card">
+            <h3>Input Unit</h3>
+            <div id="input-desc">
+              The Input Unit receives data and instructions from external sources like keyboard, mouse, or sensors, and converts them into machine-readable signals.
+            </div>
+            <img src="URL_OF_YOUR_INPUT_UNIT_IMAGE" alt="Input Unit Diagram" style="width:100%;border-radius:8px;margin-top:6px">
+            <div style="margin-top:8px">
+              <button class="btn" onclick="toggleExample('input')">Show example</button>
+            </div>
+            <div id="input-ex" style="display:none;margin-top:8px" class="small">
+              Example: Keyboard input → keyboard controller → scan codes → OS buffer.
+            </div>
+          </div>
+
+          <!-- Output Unit -->
+          <div class="card">
+            <h3>Output Unit</h3>
+            <div id="output-desc">
+              The Output Unit takes processed data from the CPU and converts it into human-readable form, such as on display screens, printers, or speakers.
+            </div>
+            <img src="https://i.ibb.co/TgMnWgC/output-unit.png" alt="Output Unit" style="width:100%;border-radius:8px;margin-top:6px">
+            <div style="margin-top:8px">
+              <button class="btn" onclick="toggleExample('output')">Show example</button>
+            </div>
+            <div id="output-ex" style="display:none;margin-top:8px" class="small">
+              Example: GPU frame buffer → display controller → monitor.
+            </div>
+          </div>
+
+          <!-- ALU -->
+          <div class="card">
+            <h3>ALU (Arithmetic Logic Unit)</h3>
+            <div id="alu-desc">
+              ALU performs arithmetic operations like ADD, SUB, and logical operations like AND, OR, XOR. It sets flags such as Zero, Carry, and Overflow.
+            </div>
+            <img src="https://i.ibb.co/f2nZ9pF/alu-diagram.png" alt="ALU Diagram" style="width:100%;border-radius:8px;margin-top:6px">
+            <div style="margin-top:8px">
+              <label>Try ALU operation</label>
+              <div class="row">
+                <input id="alu-a" type="number" value="13">
+                <select id="alu-op">
+                  <option value="add">ADD</option>
+                  <option value="sub">SUB</option>
+                  <option value="and">AND</option>
+                  <option value="or">OR</option>
+                  <option value="xor">XOR</option>
+                  <option value="shl">SHL</option>
+                  <option value="shr">SHR</option>
+                </select>
+                <input id="alu-b" type="number" value="7">
+                <button class="btn" onclick="runALU()">Run</button>
+              </div>
+              <div style="margin-top:8px">
+                <span class="small">Result:</span> <span id="alu-result" class="bits">--</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Control Unit -->
+          <div class="card">
+            <h3>Control Unit</h3>
+            <div id="ctrl-desc">
+              The Control Unit manages instruction sequencing, generates control signals to orchestrate ALU, memory, and I/O operations.
+            </div>
+            <img src="https://i.ibb.co/2yB2Z8B/control-unit.png" alt="Control Unit" style="width:100%;border-radius:8px;margin-top:6px">
+          </div>
+
+          <!-- Memory Unit -->
+          <div class="card">
+            <h3>Memory Unit</h3>
+            <div id="mem-desc">
+              Memory Unit stores data and instructions. It includes hierarchy like registers, cache, RAM, and persistent storage (HDD/SSD).
+            </div>
+            <img src="https://i.ibb.co/K6GhMxQ/memory-unit.png" alt="Memory Unit" style="width:100%;border-radius:8px;margin-top:6px">
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Von Neumann -->
+      <section id="von" class="card" style="display:none">
+        <h2>Von Neumann Architecture Visualizer</h2>
+        <p class="small">Step through Fetch → Decode → Execute for a single example instruction: <b>LOAD (indirect)</b>.</p>
+        <div class="row" style="gap:14px;align-items:flex-start">
+          <div style="flex:1">
+            <div class="card">
+              <h3>Architecture Diagram</h3>
+              <img src="https://i.ibb.co/2k0P8Xh/von-neumann.png" alt="Von Neumann Architecture" style="width:100%;border-radius:8px;margin-top:6px">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Floating-point & Bitwise Lab -->
+      <section id="fp" class="card" style="display:none">
+        <h2>Floating-point & Bitwise Lab</h2>
+        <div class="grid2">
+
+          <!-- Floating-point -->
+          <div class="card">
+            <h3>Floating-point (Custom 12-bit)</h3>
+            <div class="small">Format: <b>1 sign | 4 exponent (bias=7) | 7 mantissa</b></div>
+            <label>Enter decimal value</label>
+            <input id="fp-dec" type="number" value="6.5" step="any">
+            <div style="margin-top:8px" class="row">
+              <button class="btn" onclick="fpConvert()">Convert → bits</button>
+              <button class="btn" onclick="fpAdd()">Add 2 nums</button>
+            </div>
+            <div style="margin-top:10px">
+              <label>Result bits</label>
+              <div id="fp-bits" class="bits">--</div>
+            </div>
+          </div>
+
+          <!-- Bitwise -->
+          <div class="card">
+            <h3>Bitwise Operations Lab</h3>
+            <label>Enter two integers (0–255)</label>
+            <div class="row">
+              <input id="bw-a" type="number" value="170">
+              <input id="bw-b" type="number" value="85">
+            </div>
+            <div style="margin-top:8px">
+              <select id="bw-op">
+                <option value="and">AND</option>
+                <option value="or">OR</option>
+                <option value="xor">XOR</option>
+                <option value="not-a">NOT A</option>
+                <option value="shl-a">A << 2</option>
+                <option value="shr-a">A >> 2</option>
+              </select>
+              <button class="btn" onclick="bwRun()">Run</button>
+            </div>
+            <div style="margin-top:8px">
+              <div class="small">Binary inputs</div>
+              <div>A: <span id="bw-a-bits" class="bits">--</span></div>
+              <div>B: <span id="bw-b-bits" class="bits">--</span></div>
+              <div style="margin-top:6px">Result: <span id="bw-res" class="bits">--</span></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    Project scaffold — customize the AI text/diagrams and host on GitHub Pages or Google Sites. Good luck!
+  </footer>
+
+  <script>
+    function show(id) {
+      ['functional','von','fp','reflection'].forEach(x=>{
+        document.getElementById(x).style.display = (x===id?'block':'none');
+      });
+    }
+
+    function toggleExample(k){
+      const el=document.getElementById(k+'-ex');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function runALU(){
+      const a = Number(document.getElementById('alu-a').value);
+      const b = Number(document.getElementById('alu-b').value);
+      const op = document.getElementById('alu-op').value;
+      let res='--';
+      switch(op){
+        case 'add': res = a + b; break;
+        case 'sub': res = a - b; break;
+        case 'and': res = (a & b); break;
+        case 'or': res = (a | b); break;
+        case 'xor': res = (a ^ b); break;
+        case 'shl': res = (a << b); break;
+        case 'shr': res = (a >> b); break;
+      }
+      document.getElementById('alu-result').innerText = res + ' (' + (typeof res==='number'?res.toString(2).padStart(8,'0'):'') + ')';
+    }
+
+    function toBinary(n,bits=8){ 
+      if(n<0) n=0xFF&n; 
+      return n.toString(2).padStart(bits,'0');
+    }
+
+    function bwRun(){
+      const a=Number(document.getElementById('bw-a').value)|0;
+      const b=Number(document.getElementById('bw-b').value)|0;
+      const op=document.getElementById('bw-op').value;
+      document.getElementById('bw-a-bits').innerText = toBinary(a,8);
+      document.getElementById('bw-b-bits').innerText = toBinary(b,8);
+      let r=0;
+      switch(op){
+        case 'and': r=a&b; break;
+        case 'or': r=a|b; break;
+        case 'xor': r=a^b; break;
+        case 'not-a': r=(~a)&0xFF; break;
+        case 'shl-a': r=(a<<2)&0xFF; break;
+        case 'shr-a': r=(a>>2)&0xFF; break;
+      }
+      document.getElementById('bw-res').innerText=r+' '+toBinary(r,8);
+    }
+
+    function fpConvert(){
+      let dec = Number(document.getElementById('fp-dec').value);
+      let sign = dec<0 ? 1:0;
+      let absVal=Math.abs(dec);
+      let exp=0;
+      while(absVal>=2){ absVal/=2; exp++; }
+      while(absVal<1 && absVal!=0){ absVal*=2; exp--; }
+      exp+=7; // bias
+      let mant=Math.floor(absVal*(1<<7));
+      let bits = sign.toString() + exp.toString(2).padStart(4,'0') + mant.toString(2).padStart(7,'0');
+      document.getElementById('fp-bits').innerText = bits;
+    }
+
+    show('functional');
+  </script>
+</body>
+</html>
